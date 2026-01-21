@@ -1,0 +1,6 @@
+Name: Nwamata Ogochukwu Christiana
+Matric Number: 22CG031890
+Machine Learning Algorithm Used: Linear Regression
+Model persistence method used: Joblib
+Live URL of the hosted application: https://house-price-prediction-app-pixz.onrender.com
+GitHub repository link:https://github.com/chr454/House_Price_Prediction_APP
