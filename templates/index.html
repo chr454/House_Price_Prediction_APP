@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Predictor</title>
+</head>
+<body style="font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 20px;">
+
+    <h1 style="text-align: center; color: #333;">Real Estate Price Estimator</h1>
+
+    {% if error %}
+    <div style="color: red; border: 1px solid red; padding: 15px; margin-bottom: 20px; background-color: #ffeeee;">
+        <strong>Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+
+    {% if prediction %}
+    <div style="color: #0056b3; border: 2px solid #0056b3; padding: 20px; margin-bottom: 20px; background-color: #e6f0ff; text-align: center;">
+        <h3>Estimated Value:</h3>
+        <h1 style="margin: 0;">{{ prediction }}</h1>
+    </div>
+    {% endif %}
+
+    <form action="/predict" method="POST" style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+        
+        {% if features %}
+            <p style="text-align: center;">Enter the property details below:</p>
+            
+            {% for feature in features %}
+            <div style="margin-bottom: 15px;">
+                <label for="{{ feature }}" style="font-weight: bold; display: block;">{{ feature }}:</label>
+                <input type="number" step="any" name="{{ feature }}" required 
+                       style="width: 100%; padding: 8px; box-sizing: border-box;"
+                       value="{{ input_values[feature] if input_values else '' }}">
+            </div>
+            {% endfor %}
+            
+            <button type="submit" style="width: 100%; padding: 12px; background-color: #28a745; color: white; font-size: 16px; border: none; cursor: pointer;">
+                Estimate Price
+            </button>
+            
+            <br><br>
+            <div style="text-align: center;">
+                <a href="/">Clear Form</a>
+            </div>
+
+        {% else %}
+            <p style="color: red;">Error: No features loaded. Please check 'model_features.pkl'.</p>
+        {% endif %}
+
+    </form>
+
+</body>
+</html>
